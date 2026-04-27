@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Brand blues */
+  --blue-header: #0857C3;
+  --blue-sidebar: #307FE2;
+  --blue-sidebar-hover: #2570CC;
+
+  /* Page background */
+  --bg-page: #F0F4FB;
+  --surface: #FFFFFF;
+  --surface-raised: #F7F9FD;
+
+  /* Text */
+  --ink: #1A2233;
+  --ink-soft: #3D4F6B;
+  --ink-muted: #7A8BAA;
+
+  /* Borders */
+  --border: #D8E2F0;
+  --border-strong: #B0C2DC;
+
+  /* Info banner */
+  --banner-yellow: #E9F686;
+  --banner-yellow-text: #4A5200;
+
+  /* Status backgrounds (not font colors) */
+  --green-bg: #D1FAE5;
+  --green-text: #065F46;
+  --red-bg: #FEE2E2;
+  --red-text: #991B1B;
+
+  /* Accent (buttons, links) */
+  --accent: #0857C3;
+  --accent-soft: #EBF2FF;
+
+  /* Misc */
+  --gold: #92700A;
+  --gold-soft: #FEFCE8;
+  --gold-border: #FDE68A;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-family: 'Nunito', 'Segoe UI', sans-serif;
+  background: var(--bg-page);
+  color: var(--ink);
+}
+
+body { min-height: 100vh; background: var(--bg-page); }
+
+.font-mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
+
+/* Form elements */
+input, select, textarea {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 13px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--blue-header);
+  box-shadow: 0 0 0 3px rgba(8, 87, 195, 0.1);
+}
+
+button { font-family: 'Nunito', sans-serif; cursor: pointer; transition: all 0.15s; }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.animate-fade-in { animation: fadeIn 0.3s ease forwards; }
+.animate-slide-in { animation: slideIn 0.22s ease forwards; }
+
+.spinner {
+  width: 20px; height: 20px;
+  border: 2px solid var(--border);
+  border-top-color: var(--blue-header);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: inline-block;
+}
